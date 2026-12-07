@@ -241,11 +241,15 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 .ledger-h{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:18px}
 .count{font-family:var(--display);font-size:15px;color:var(--ink2)}
 .count b{font-size:28px;color:var(--ink)}
-.ledger{columns:2;column-gap:40px}
-.lg{break-inside:avoid;display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--hair2);transition:opacity .35s}
-.lg span{font-size:15.5px}
-.lg em{font-style:normal;font-size:13px;font-weight:600;white-space:nowrap}
-.lg.no em{color:var(--neg)} .lg.ev em{color:var(--com)} .lg.dep em{color:var(--amber)}
+.ledger{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.lg{background:var(--surface);border-radius:16px;box-shadow:var(--lift);padding:16px 18px;transition:opacity .35s;display:grid;gap:10px;align-content:start}
+.lg-t{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:baseline}
+.lg-t b{font-family:var(--display);font-size:13px;color:var(--ink3);font-weight:700;font-variant-numeric:tabular-nums}
+.lg-t span{font-size:15.5px;font-weight:600}
+.lg em{font-style:normal;font-size:12px;font-weight:700;white-space:nowrap;padding:3px 10px;border-radius:999px}
+.lg.sup em{color:var(--pos);background:var(--oss-t)} .lg.dep em{color:var(--amber);background:var(--amber-t)} .lg.ev em{color:var(--neg);background:var(--neg-t)}
+.lg dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:13.5px}
+.lg dt{color:var(--ink3);font-weight:600;white-space:nowrap} .lg dd{margin:0;color:var(--ink2)}
 .lg.dim{opacity:.18}
 .quote-box{margin-top:36px;display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start;padding:24px 28px;background:var(--surface);border-radius:20px;box-shadow:var(--lift)}
 .quote-box p{font-family:var(--display);font-size:22px;font-weight:500;line-height:1.35;letter-spacing:-.01em}
@@ -353,7 +357,7 @@ input[type=range].r::-moz-range-thumb{width:16px;height:16px;border-radius:50%;b
   .cell:nth-child(-n+2){border-bottom:1px solid var(--hair)}
   .work,.phg,.brief{grid-template-columns:1fr}
   .brief div+div{padding-left:0;border-left:0;border-top:1px solid var(--hair2)}
-  .ledger{columns:1}
+  .ledger{grid-template-columns:minmax(0,1fr)}
   .plot{padding:20px}
   .plot-h,.plot-r{grid-template-columns:1fr;gap:6px}
   .plot-h>div:first-child{display:none}
@@ -447,7 +451,7 @@ input[type=range].r::-moz-range-thumb{width:16px;height:16px;border-radius:50%;b
     <a href="#c1"><span>1</span>Three editions</a>
     <a href="#c2"><span>2</span>Five problems</a>
     <a href="#c3"><span>3</span>Investment value</a>
-    <a href="#c4"><span>4</span>Not solved for you</a>
+    <a href="#c4"><span>4</span>Supported, not guaranteed</a>
     <a href="#c5"><span>5</span>Cost and TCO</a>
     <a href="#c6"><span>6</span>Criteria comparison</a>
     <a href="#c7"><span>7</span>Recommendation</a>
@@ -627,11 +631,11 @@ input[type=range].r::-moz-range-thumb{width:16px;height:16px;border-radius:50%;b
 
   <!-- 4 -->
   <section class="chap" id="c4">
-    <div class="chap-h"><span class="chap-n">4</span><h2>What Enterprise does not solve automatically</h2></div>
-    <p class="chap-lede">Twelve problems remain the responsibility of the FPT Play team's architecture and operations, whichever plan is bought.</p>
+    <div class="chap-h"><span class="chap-n">4</span><h2>Problems Enterprise supports but does not automatically guarantee</h2></div>
+    <p class="chap-lede">Whether each need is met depends on the deployment architecture, system configuration, Subscription scope and the split of operational responsibility between Tetrate and FPT Play.</p>
     <div class="ledger-h">
       <p class="count"><b id="cnt">12</b> problems</p>
-      <div class="seg" id="segF" role="group" aria-label="Filter by answer"><span class="ind" aria-hidden="true"></span><button data-f="all" aria-pressed="true">All</button><button data-f="no" aria-pressed="false">No</button><button data-f="ev" aria-pressed="false">No evidence yet</button><button data-f="dep" aria-pressed="false">Depends</button></div>
+      <div class="seg" id="segF" role="group" aria-label="Filter by answer"><span class="ind" aria-hidden="true"></span><button data-f="all" aria-pressed="true">All</button><button data-f="sup" aria-pressed="false">Supported</button><button data-f="dep" aria-pressed="false">Depends</button><button data-f="ev" aria-pressed="false">Not guaranteed</button></div>
     </div>
     <div class="ledger" id="ledger"></div>
     <div class="quote-box">
@@ -639,7 +643,7 @@ input[type=range].r::-moz-range-thumb{width:16px;height:16px;border-radius:50%;b
       <div><p>Buying Enterprise cannot replace the internal team's ability to build the architecture and run operations.</p>
       <p class="fine">Tetrate's support documentation states clearly that it does not provide Production Support for Redis and recommends that customers deploy Redis themselves in a way suited to Production.</p></div>
     </div>
-  <aside class="src" aria-label="Sources"><b class="src-h">Sources</b><ul><li class="doc"><i>Official documentation</i><span>Tetrate does not provide Production Support for Redis; the Redis bundled with the Helm chart is only suitable for demos (single instance, no HA, no backup). <span class="lk"><a href="https://docs.tetrate.io/envoy-gateway/support" target="_blank" rel="noopener">TEG Support and lifecycle</a></span></span></li><li class="judge"><i>Assessment, interpretation</i><span>The twelve problems and the "No / No evidence yet / Depends" labels are the assessment of the author of this document.</span></li></ul></aside></section>
+  <aside class="src" aria-label="Sources"><b class="src-h">Sources</b><ul><li class="doc"><i>Official documentation</i><span>Row 11: Tetrate does not provide Production Support for Redis; the Redis bundled with the Helm chart is for demos only. The Enterprise Rate Limit Service adds failover, timeout, reconnect, /ready and fail-fast improvements. <span class="lk"><a href="https://docs.tetrate.io/envoy-gateway/support" target="_blank" rel="noopener">TEG Support and lifecycle</a> · <a href="https://docs.tetrate.io/envoy-gateway/release-notes/ratelimit" target="_blank" rel="noopener">Rate Limit Service Release Notes</a></span></span></li><li class="doc"><i>Official documentation</i><span>Rows 4 and 8: Envoy Gateway OSS supports multiple replicas and autoscaling (HPA), graceful shutdown, connection draining and zero-downtime rolling updates. <span class="lk"><a href="https://gateway.envoyproxy.io/docs/tasks/operations/customize-envoyproxy/" target="_blank" rel="noopener">EG: Customize EnvoyProxy</a> · <a href="https://gateway.envoyproxy.io/docs/tasks/operations/graceful-shutdown/" target="_blank" rel="noopener">EG: Graceful Shutdown and Hitless Upgrades</a></span></span></li><li class="doc"><i>Official documentation</i><span>Rows 6, 7, 10, 12: support works through tickets and is limited to defects in Tetrate software; the terms contain no proactive-monitoring or RTO/RPO commitment. <span class="lk"><a href="https://tetrate.io/legal/maintenance-and-support-terms" target="_blank" rel="noopener">Maintenance and Support Terms</a></span></span></li><li class="doc"><i>Official documentation</i><span>Rows 5 and 9: TSB (centralized management, cross-cluster failover) and Tetrate Global Load Balancer are separate products; the TEG editions and support pages do not mention TSB. <span class="lk"><a href="https://docs.tetrate.io/service-bridge" target="_blank" rel="noopener">Tetrate Service Bridge</a> · <a href="https://docs.tetrate.io/service-bridge/howto/gateway/multi-cluster-traffic-shifting" target="_blank" rel="noopener">TSB: Multi cluster traffic shifting</a> · <a href="https://docs.tetrate.io/global-load-balancer" target="_blank" rel="noopener">Tetrate Global Load Balancer</a> · <a href="https://docs.tetrate.io/envoy-gateway/installation/editions" target="_blank" rel="noopener">TEG Editions</a></span></span></li><li class="gap"><i>Not verified</i><span>Pod Disruption Budget and health checks (row 4), Grafana (row 10). An email confirmation from Tetrate's technical team is cited as a source but no copy was provided to check against.</span></li><li class="judge"><i>Assessment, interpretation</i><span>The status of each row and the filter groups are the assessment of the author of this document.</span></li></ul></aside></section>
 
   <!-- 5 -->
   <section class="chap" id="c5">
@@ -889,8 +893,8 @@ const pObs=new IntersectionObserver(es=>{if(es[0].isIntersecting){$$('.lane4').f
 pObs.observe($('#plot'));
 
 /* ledger */
-const LG=[['Handling 200,000–500,000 RPS','No','no'],['Lower CPU, RAM than OSS','No evidence yet','ev'],['Lower P99 latency','No evidence yet','ev'],['High Availability','No','no'],['Multi-cluster failover','No','no'],['Kubernetes cluster failure','No','no'],['Disaster Recovery','No','no'],['Zero-downtime deployment','Depends on design','dep'],['Centralized multi-cluster management','No basis to confirm yet','dep'],['Monitoring of the entire infrastructure','No','no'],['Redis High Availability','No','no'],['Automatically handling every incident','No','no']];
-$('#ledger').innerHTML=LG.map(l=>`<div class="lg ${l[2]}" data-k="${l[2]}"><span>${l[0]}</span><em>${l[1]}</em></div>`).join('');
+const LG=[["Handling 200,000–500,000 RPS", "No commitment", "ev", "Helps analyze bottlenecks and performance issues in the Gateway.", "No benchmark or commitment to reach this RPS on FPT Play's infrastructure."], ["Lower CPU, RAM than OSS", "No evidence yet", "ev", "Provides bug fixes and resource-usage improvements in some components.", "Not shown that Enterprise uses fewer resources than OSS on the same workload."], ["Lower P99 latency", "No evidence yet", "ev", "Helps troubleshoot latency; improvements to WAF, Redis timeouts and connection management.", "No guarantee of lower system-wide P99 latency."], ["High Availability", "Mechanisms available", "sup", "Multiple replicas, autoscaling, health checks, Pod Disruption Budget.", "OSS has these too. Real HA depends on the deployment architecture."], ["Multi-cluster failover", "Depends on architecture", "dep", "Tetrate has failover solutions in product lines such as TSB and Global Load Balancer.", "Not fully confirmed as part of the TEG Subscription."], ["Kubernetes cluster failure", "Limited scope", "dep", "Helps analyze the impact on the Gateway and fixes TEG defects.", "Not responsible by default for restoring the Kubernetes cluster."], ["Disaster Recovery", "Depends on architecture", "dep", "Can help troubleshoot Gateway-related issues during recovery.", "No system-wide RTO/RPO commitment."], ["Zero-downtime deployment", "Mechanisms available", "sup", "Graceful shutdown, connection draining, rolling upgrade.", "OSS has these too. No guarantee of zero downtime in every situation."], ["Centralized multi-cluster management", "Not confirmed in TEG", "ev", "Tetrate offers centralized management through TSB.", "TSB is a separate product line, not part of the TEG Subscription by default."], ["Monitoring the whole infrastructure", "Partly supported", "sup", "Gateway metrics, logs, traces, Prometheus, Grafana, Redis metrics and troubleshooting.", "No confirmed 24/7 proactive monitoring service for the whole infrastructure."], ["Redis High Availability", "Partly supported", "sup", "The Enterprise Rate Limit Service improves Redis failover, timeouts, reconnects, readiness checks and fail-fast.", "No production support for the Redis server. Does not deploy Redis HA for you."], ["Automatically handling every incident", "Not automatic", "ev", "The vendor takes tickets, analyzes logs, investigates defects, finds workarounds and ships fixes under the support terms.", "Does not by default proactively detect and automatically fix every incident."]];
+$('#ledger').innerHTML=LG.map((l,i)=>`<div class="lg ${l[2]}" data-k="${l[2]}"><div class="lg-t"><b>${i+1}</b><span>${l[0]}</span><em>${l[1]}</em></div><dl><dt>What Tetrate supports</dt><dd>${l[3]}</dd><dt>Limits</dt><dd>${l[4]}</dd></dl></div>`).join('');
 seg($('#segF'),b=>{const f=b.dataset.f;let n=0;$$('.lg').forEach(x=>{const show=f==='all'||x.dataset.k===f;x.classList.toggle('dim',!show);n+=show;});$('#cnt').textContent=n;});
 
 /* TCO */

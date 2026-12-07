@@ -241,11 +241,15 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 .ledger-h{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:18px}
 .count{font-family:var(--display);font-size:15px;color:var(--ink2)}
 .count b{font-size:28px;color:var(--ink)}
-.ledger{columns:2;column-gap:40px}
-.lg{break-inside:avoid;display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--hair2);transition:opacity .35s}
-.lg span{font-size:15.5px}
-.lg em{font-style:normal;font-size:13px;font-weight:600;white-space:nowrap}
-.lg.no em{color:var(--neg)} .lg.ev em{color:var(--com)} .lg.dep em{color:var(--amber)}
+.ledger{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.lg{background:var(--surface);border-radius:16px;box-shadow:var(--lift);padding:16px 18px;transition:opacity .35s;display:grid;gap:10px;align-content:start}
+.lg-t{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:baseline}
+.lg-t b{font-family:var(--display);font-size:13px;color:var(--ink3);font-weight:700;font-variant-numeric:tabular-nums}
+.lg-t span{font-size:15.5px;font-weight:600}
+.lg em{font-style:normal;font-size:12px;font-weight:700;white-space:nowrap;padding:3px 10px;border-radius:999px}
+.lg.sup em{color:var(--pos);background:var(--oss-t)} .lg.dep em{color:var(--amber);background:var(--amber-t)} .lg.ev em{color:var(--neg);background:var(--neg-t)}
+.lg dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:13.5px}
+.lg dt{color:var(--ink3);font-weight:600;white-space:nowrap} .lg dd{margin:0;color:var(--ink2)}
 .lg.dim{opacity:.18}
 .quote-box{margin-top:36px;display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start;padding:24px 28px;background:var(--surface);border-radius:20px;box-shadow:var(--lift)}
 .quote-box p{font-family:var(--display);font-size:22px;font-weight:500;line-height:1.35;letter-spacing:-.01em}
@@ -353,7 +357,7 @@ input[type=range].r::-moz-range-thumb{width:16px;height:16px;border-radius:50%;b
   .cell:nth-child(-n+2){border-bottom:1px solid var(--hair)}
   .work,.phg,.brief{grid-template-columns:1fr}
   .brief div+div{padding-left:0;border-left:0;border-top:1px solid var(--hair2)}
-  .ledger{columns:1}
+  .ledger{grid-template-columns:minmax(0,1fr)}
   .plot{padding:20px}
   .plot-h,.plot-r{grid-template-columns:1fr;gap:6px}
   .plot-h>div:first-child{display:none}
@@ -447,7 +451,7 @@ input[type=range].r::-moz-range-thumb{width:16px;height:16px;border-radius:50%;b
     <a href="#c1"><span>1</span>Ba phiên bản</a>
     <a href="#c2"><span>2</span>Năm bài toán</a>
     <a href="#c3"><span>3</span>Giá trị đầu tư</a>
-    <a href="#c4"><span>4</span>Không tự giải quyết</a>
+    <a href="#c4"><span>4</span>Hỗ trợ, không bảo đảm</a>
     <a href="#c5"><span>5</span>Chi phí và TCO</a>
     <a href="#c6"><span>6</span>So sánh tiêu chí</a>
     <a href="#c7"><span>7</span>Đề xuất</a>
@@ -627,11 +631,11 @@ input[type=range].r::-moz-range-thumb{width:16px;height:16px;border-radius:50%;b
 
   <!-- 4 -->
   <section class="chap" id="c4">
-    <div class="chap-h"><span class="chap-n">4</span><h2>Những gì Enterprise không tự động giải quyết</h2></div>
-    <p class="chap-lede">Mười hai bài toán vẫn thuộc về kiến trúc và vận hành của đội ngũ FPT Play, dù mua gói nào.</p>
+    <div class="chap-h"><span class="chap-n">4</span><h2>Những bài toán Enterprise hỗ trợ nhưng không tự động bảo đảm</h2></div>
+    <p class="chap-lede">Khả năng đáp ứng phụ thuộc vào kiến trúc triển khai, cấu hình hệ thống, phạm vi Subscription và trách nhiệm vận hành giữa Tetrate và FPT Play.</p>
     <div class="ledger-h">
       <p class="count"><b id="cnt">12</b> bài toán</p>
-      <div class="seg" id="segF" role="group" aria-label="Lọc theo câu trả lời"><span class="ind" aria-hidden="true"></span><button data-f="all" aria-pressed="true">Tất cả</button><button data-f="no" aria-pressed="false">Không</button><button data-f="ev" aria-pressed="false">Chưa có bằng chứng</button><button data-f="dep" aria-pressed="false">Còn tùy</button></div>
+      <div class="seg" id="segF" role="group" aria-label="Lọc theo câu trả lời"><span class="ind" aria-hidden="true"></span><button data-f="all" aria-pressed="true">Tất cả</button><button data-f="sup" aria-pressed="false">Có hỗ trợ</button><button data-f="dep" aria-pressed="false">Phụ thuộc</button><button data-f="ev" aria-pressed="false">Chưa bảo đảm</button></div>
     </div>
     <div class="ledger" id="ledger"></div>
     <div class="quote-box">
@@ -639,7 +643,7 @@ input[type=range].r::-moz-range-thumb{width:16px;height:16px;border-radius:50%;b
       <div><p>Mua Enterprise không thay thế được năng lực xây dựng kiến trúc và vận hành của đội ngũ nội bộ.</p>
       <p class="fine">Tài liệu hỗ trợ của Tetrate nêu rõ không cung cấp Production Support cho Redis và khuyến nghị khách hàng tự triển khai Redis phù hợp môi trường Production.</p></div>
     </div>
-  <aside class="src" aria-label="Nguồn dữ liệu"><b class="src-h">Nguồn dữ liệu</b><ul><li class="doc"><i>Tài liệu chính thức</i><span>Tetrate không cung cấp Production Support cho Redis; Redis đi kèm Helm chart chỉ phù hợp demo (một instance, không HA, không backup). <span class="lk"><a href="https://docs.tetrate.io/envoy-gateway/support" target="_blank" rel="noopener">TEG Support and lifecycle</a></span></span></li><li class="judge"><i>Đánh giá, diễn giải</i><span>Mười hai bài toán và các nhãn "Không / Chưa có bằng chứng / Còn tùy" là đánh giá của người lập tài liệu.</span></li></ul></aside></section>
+  <aside class="src" aria-label="Nguồn dữ liệu"><b class="src-h">Nguồn dữ liệu</b><ul><li class="doc"><i>Tài liệu chính thức</i><span>Dòng 11: Tetrate không cung cấp Production Support cho Redis; Redis đi kèm Helm chart chỉ để demo. Rate Limit Service Enterprise có cải tiến failover, timeout, reconnect, /ready và fail-fast. <span class="lk"><a href="https://docs.tetrate.io/envoy-gateway/support" target="_blank" rel="noopener">TEG Support and lifecycle</a> · <a href="https://docs.tetrate.io/envoy-gateway/release-notes/ratelimit" target="_blank" rel="noopener">Rate Limit Service Release Notes</a></span></span></li><li class="doc"><i>Tài liệu chính thức</i><span>Dòng 4 và 8: Envoy Gateway OSS có cấu hình nhiều replica và autoscaling (HPA), graceful shutdown, connection draining và rolling update không gián đoạn. <span class="lk"><a href="https://gateway.envoyproxy.io/docs/tasks/operations/customize-envoyproxy/" target="_blank" rel="noopener">EG: Customize EnvoyProxy</a> · <a href="https://gateway.envoyproxy.io/docs/tasks/operations/graceful-shutdown/" target="_blank" rel="noopener">EG: Graceful Shutdown and Hitless Upgrades</a></span></span></li><li class="doc"><i>Tài liệu chính thức</i><span>Dòng 6, 7, 10, 12: nghĩa vụ hỗ trợ tính theo ticket và giới hạn ở lỗi phần mềm Tetrate; điều khoản không có cam kết giám sát chủ động hay RTO/RPO. <span class="lk"><a href="https://tetrate.io/legal/maintenance-and-support-terms" target="_blank" rel="noopener">Maintenance and Support Terms</a></span></span></li><li class="doc"><i>Tài liệu chính thức</i><span>Dòng 5 và 9: TSB (quản trị tập trung, failover giữa các cluster) và Tetrate Global Load Balancer là sản phẩm riêng; trang editions và support của TEG không nhắc tới TSB. <span class="lk"><a href="https://docs.tetrate.io/service-bridge" target="_blank" rel="noopener">Tetrate Service Bridge</a> · <a href="https://docs.tetrate.io/service-bridge/howto/gateway/multi-cluster-traffic-shifting" target="_blank" rel="noopener">TSB: Multi cluster traffic shifting</a> · <a href="https://docs.tetrate.io/global-load-balancer" target="_blank" rel="noopener">Tetrate Global Load Balancer</a> · <a href="https://docs.tetrate.io/envoy-gateway/installation/editions" target="_blank" rel="noopener">TEG Editions</a></span></span></li><li class="gap"><i>Chưa đối chiếu được</i><span>Pod Disruption Budget và health check (dòng 4), Grafana (dòng 10). Email xác nhận từ đội Technical Tetrate được nêu làm nguồn nhưng không có bản đính kèm để đối chiếu.</span></li><li class="judge"><i>Đánh giá, diễn giải</i><span>Trạng thái của từng dòng và các nhóm lọc là đánh giá của người lập tài liệu.</span></li></ul></aside></section>
 
   <!-- 5 -->
   <section class="chap" id="c5">
@@ -889,8 +893,8 @@ const pObs=new IntersectionObserver(es=>{if(es[0].isIntersecting){$$('.lane4').f
 pObs.observe($('#plot'));
 
 /* ledger */
-const LG=[['Đáp ứng 200.000–500.000 RPS','Không','no'],['Giảm CPU, RAM so với OSS','Chưa có bằng chứng','ev'],['Giảm P99 latency','Chưa có bằng chứng','ev'],['High Availability','Không','no'],['Multi-cluster failover','Không','no'],['Kubernetes cluster failure','Không','no'],['Disaster Recovery','Không','no'],['Zero-downtime deployment','Phụ thuộc thiết kế','dep'],['Quản lý tập trung multi-cluster','Chưa có cơ sở xác nhận','dep'],['Giám sát toàn bộ hạ tầng','Không','no'],['Redis High Availability','Không','no'],['Tự động xử lý mọi sự cố','Không','no']];
-$('#ledger').innerHTML=LG.map(l=>`<div class="lg ${l[2]}" data-k="${l[2]}"><span>${l[0]}</span><em>${l[1]}</em></div>`).join('');
+const LG=[["Đáp ứng 200.000–500.000 RPS", "Chưa có cam kết", "ev", "Hỗ trợ phân tích bottleneck và các vấn đề hiệu năng thuộc Gateway.", "Chưa có benchmark hoặc cam kết đạt mức RPS này trên hạ tầng FPT Play."], ["Giảm CPU, RAM so với OSS", "Chưa có bằng chứng", "ev", "Cung cấp các bản sửa lỗi, cải tiến sử dụng tài nguyên ở một số thành phần.", "Chưa chứng minh Enterprise sử dụng ít tài nguyên hơn OSS trên cùng workload."], ["Giảm P99 latency", "Chưa có bằng chứng", "ev", "Hỗ trợ troubleshooting latency, cải tiến WAF, Redis timeout và connection management.", "Không bảo đảm giảm P99 latency toàn hệ thống."], ["High Availability", "Có cơ chế hỗ trợ", "sup", "Multiple replicas, autoscaling, health check, Pod Disruption Budget.", "OSS cũng có. HA thực tế phụ thuộc kiến trúc triển khai."], ["Multi-cluster failover", "Phụ thuộc kiến trúc", "dep", "Tetrate có giải pháp failover trong các dòng sản phẩm như TSB và Global Load Balancer.", "Chưa xác nhận đầy đủ trong TEG Subscription."], ["Kubernetes cluster failure", "Giới hạn phạm vi", "dep", "Hỗ trợ phân tích ảnh hưởng đến Gateway và xử lý lỗi thuộc TEG.", "Không mặc định chịu trách nhiệm khôi phục Kubernetes cluster."], ["Disaster Recovery", "Phụ thuộc kiến trúc", "dep", "Có thể phối hợp troubleshooting các vấn đề liên quan đến Gateway trong quá trình phục hồi.", "Không có cam kết RTO/RPO toàn hệ thống."], ["Zero-downtime deployment", "Có cơ chế hỗ trợ", "sup", "Graceful shutdown, connection draining, rolling upgrade.", "OSS cũng có. Không bảo đảm zero downtime trong mọi tình huống."], ["Quản lý tập trung multi-cluster", "Chưa xác nhận trong TEG", "ev", "Tetrate có khả năng quản trị tập trung thông qua TSB.", "TSB là dòng sản phẩm riêng, không mặc định nằm trong TEG Subscription."], ["Giám sát toàn bộ hạ tầng", "Hỗ trợ một phần", "sup", "Gateway metrics, logs, traces, Prometheus, Grafana, Redis metrics và troubleshooting.", "Chưa xác nhận dịch vụ chủ động giám sát toàn bộ hạ tầng 24/7."], ["Redis High Availability", "Hỗ trợ một phần", "sup", "Enterprise Rate Limit Service cải thiện Redis failover, timeout, reconnect, readiness check và fail-fast.", "Không cung cấp production support cho Redis server. Không tự triển khai Redis HA."], ["Tự động xử lý mọi sự cố", "Không tự động", "ev", "Vendor tiếp nhận ticket, phân tích logs, điều tra lỗi, tìm workaround và cung cấp bản sửa theo điều khoản hỗ trợ.", "Không mặc định chủ động phát hiện và tự động khắc phục mọi incident."]];
+$('#ledger').innerHTML=LG.map((l,i)=>`<div class="lg ${l[2]}" data-k="${l[2]}"><div class="lg-t"><b>${i+1}</b><span>${l[0]}</span><em>${l[1]}</em></div><dl><dt>Tetrate hỗ trợ</dt><dd>${l[3]}</dd><dt>Giới hạn</dt><dd>${l[4]}</dd></dl></div>`).join('');
 seg($('#segF'),b=>{const f=b.dataset.f;let n=0;$$('.lg').forEach(x=>{const show=f==='all'||x.dataset.k===f;x.classList.toggle('dim',!show);n+=show;});$('#cnt').textContent=n;});
 
 /* TCO */
