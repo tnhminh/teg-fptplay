@@ -11,6 +11,7 @@ TABS = [
     ("danh-gia", "Đánh giá đầu tư", "src/danh-gia.html"),
     ("khac-biet", "Khác biệt ba phiên bản", "src/khac-biet.html"),
     ("dam-phan", "Hỗ trợ & đàm phán", "src/dam-phan.html"),
+    ("tinh-huong", "Tình huống sự cố", "src/tinh-huong.html"),
 ]
 
 # Trong iframe srcdoc, link "#c1" được hiểu theo URL trang ngoài, nên bấm vào sẽ
