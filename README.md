@@ -12,7 +12,7 @@ Một trang web tĩnh trình bày đánh giá đầu tư API Gateway cho FPT Pla
 
 ## Sửa nội dung
 
-`index.html` là file sinh ra, đừng sửa tay. Sửa file trong `src/` rồi chạy:
+`index.html` (tiếng Việt) và `en.html` (tiếng Anh) là file sinh ra, đừng sửa tay. Bản tiếng Việt nằm trong `src/`, bản tiếng Anh trong `src/en/` cùng tên file; sửa nội dung thì sửa cả hai bản, rồi chạy:
 
 ```bash
 python build.py

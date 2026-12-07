@@ -6,21 +6,31 @@
 <title>FPT Play × Tetrate Enterprise Gateway</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bar:48px;--top:env(safe-area-inset-top,0px);color-scheme:light}
 html,body{margin:0;height:100%;overflow:hidden;background:#F5F6F8}
-.tabs{position:fixed;inset:0 0 auto;height:calc(var(--bar) + var(--top));padding:var(--top) 16px 0;display:flex;align-items:stretch;justify-content:center;gap:4px;background:#0F1B2D;z-index:2;overflow-x:auto}
-.tabs button{font:600 14px/1 "Be Vietnam Pro",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#A9B4C8;background:none;border:0;border-bottom:3px solid transparent;border-top:3px solid transparent;padding:0 18px;cursor:pointer;white-space:nowrap;transition:color .2s,border-color .2s}
+.bar{position:fixed;inset:0 0 auto;height:calc(var(--bar) + var(--top));padding-top:var(--top);display:flex;align-items:stretch;background:#0F1B2D;z-index:2}
+.tabs-scroll{flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;display:flex}
+.tabs-scroll::-webkit-scrollbar{display:none}
+.tabs{display:flex;align-items:stretch;gap:4px;margin:0 auto;padding:0 12px}
+.tabs button{font:600 14px/1 "Be Vietnam Pro",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#A9B4C8;background:none;border:0;border-bottom:3px solid transparent;border-top:3px solid transparent;padding:0 16px;cursor:pointer;white-space:nowrap;transition:color .2s,border-color .2s}
 .tabs button:hover{color:#fff}
 .tabs button[aria-selected=true]{color:#fff;border-bottom-color:#E4501B}
-.tabs button:focus-visible{outline:2px solid #fff;outline-offset:-4px;border-radius:6px}
+.tabs button:focus-visible,.lang a:focus-visible{outline:2px solid #fff;outline-offset:-4px;border-radius:6px}
+.lang{flex:none;display:flex;align-items:center;gap:2px;padding:0 12px 0 10px;border-left:1px solid rgba(255,255,255,.12)}
+.lang a{font:700 12.5px/1 "Be Vietnam Pro",ui-sans-serif,system-ui,sans-serif;color:#A9B4C8;text-decoration:none;padding:7px 9px;border-radius:7px;letter-spacing:.04em}
+.lang a:hover{color:#fff}
+.lang a[aria-current]{background:#fff;color:#0F1B2D}
 iframe{position:fixed;left:0;top:calc(var(--bar) + var(--top));width:100%;height:calc(100% - var(--bar) - var(--top));border:0;visibility:hidden}
 iframe.on{visibility:visible}
 </style>
 </head>
 <body>
-<div class="tabs" role="tablist" aria-label="Nội dung"><button role="tab" id="t-danh-gia" data-tab="danh-gia" aria-controls="p-danh-gia" aria-selected="false">Đánh giá đầu tư</button><button role="tab" id="t-khac-biet" data-tab="khac-biet" aria-controls="p-khac-biet" aria-selected="false">Khác biệt ba phiên bản</button><button role="tab" id="t-dam-phan" data-tab="dam-phan" aria-controls="p-dam-phan" aria-selected="false">Hỗ trợ &amp; đàm phán</button><button role="tab" id="t-tinh-huong" data-tab="tinh-huong" aria-controls="p-tinh-huong" aria-selected="false">Tình huống sự cố</button><button role="tab" id="t-so-sanh" data-tab="so-sanh" aria-controls="p-so-sanh" aria-selected="false">So sánh &amp; SLA</button></div>
+<div class="bar">
+  <div class="tabs-scroll"><div class="tabs" role="tablist" aria-label="Nội dung"><button role="tab" id="t-danh-gia" data-tab="danh-gia" aria-controls="p-danh-gia" aria-selected="false">Đánh giá đầu tư</button><button role="tab" id="t-khac-biet" data-tab="khac-biet" aria-controls="p-khac-biet" aria-selected="false">Khác biệt ba phiên bản</button><button role="tab" id="t-dam-phan" data-tab="dam-phan" aria-controls="p-dam-phan" aria-selected="false">Hỗ trợ &amp; đàm phán</button><button role="tab" id="t-tinh-huong" data-tab="tinh-huong" aria-controls="p-tinh-huong" aria-selected="false">Tình huống sự cố</button><button role="tab" id="t-so-sanh" data-tab="so-sanh" aria-controls="p-so-sanh" aria-selected="false">So sánh &amp; SLA</button></div></div>
+  <nav class="lang" aria-label="Language / Ngôn ngữ"><a href="index.html" data-lang="vi" hreflang="vi" lang="vi" aria-current="true">VI</a><a href="en.html" data-lang="en" hreflang="en" lang="en">EN</a></nav>
+</div>
 <iframe role="tabpanel" id="p-danh-gia" data-tab="danh-gia" aria-labelledby="t-danh-gia" title="Đánh giá đầu tư" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;vi&quot;&gt;
 &lt;head&gt;
@@ -1636,7 +1646,7 @@ const CAPS=[
  {n:&#x27;Load Balancing&#x27;,b:&#x27;eq&#x27;,r:[v(&#x27;Có&#x27;,&#x27;y&#x27;),v(&#x27;Có&#x27;,&#x27;y&#x27;),v(&#x27;Có&#x27;,&#x27;y&#x27;)],d:&#x27;Không có khác biệt giữa ba phiên bản.&#x27;},
  {n:&#x27;Rate Limiting&#x27;,b:&#x27;eq&#x27;,r:[v(&#x27;Có&#x27;,&#x27;y&#x27;),v(&#x27;Có&#x27;,&#x27;y&#x27;),v(&#x27;Có&#x27;,&#x27;y&#x27;)],d:&#x27;Không có khác biệt giữa ba phiên bản.&#x27;},
  {n:&#x27;Authentication&#x27;,b:&#x27;eq&#x27;,r:[v(&#x27;Có&#x27;,&#x27;y&#x27;),v(&#x27;Có&#x27;,&#x27;y&#x27;),v(&#x27;Có&#x27;,&#x27;y&#x27;)],d:&#x27;Không có khác biệt giữa ba phiên bản.&#x27;},
- {n:&#x27;WAF&#x27;,b:&#x27;diy&#x27;,r:[v(&#x27;Tự tích hợp&#x27;,&#x27;m&#x27;),v(&#x27;Có sẵn&#x27;,&#x27;y&#x27;),v(&#x27;Có sẵn&#x27;,&#x27;y&#x27;)],d:&#x27;OSS tích hợp được Coraza WAF theo tài liệu chính thức. Community chỉ tiết kiệm công tích hợp và bảo trì module.&#x27;},
+ {n:&#x27;WAF&#x27;,b:&#x27;diy&#x27;,r:[v(&#x27;Tự tích hợp&#x27;,&#x27;m&#x27;),v(&#x27;Có sẵn&#x27;,&#x27;y&#x27;),v(&#x27;Có sẵn&#x27;,&#x27;y&#x27;)],d:&#x27;OSS phải tự tích hợp WAF; chưa tìm thấy hướng dẫn Coraza chính thức trong tài liệu Envoy Gateway OSS v1.10. Community chỉ tiết kiệm công tích hợp và bảo trì module.&#x27;},
  {n:&#x27;Hỗ trợ thương mại&#x27;,b:&#x27;diy&#x27;,r:[v(&#x27;Mua thêm&#x27;,&#x27;m&#x27;),v(&#x27;Không&#x27;,&#x27;x&#x27;),v(&#x27;Theo gói&#x27;,&#x27;m&#x27;)],d:&#x27;Mua được cho cả OSS, nên không phải giá trị độc quyền của Enterprise.&#x27;},
  {n:&#x27;Hardened Envoy&#x27;,b:&#x27;ent&#x27;,r:[v(&#x27;Không&#x27;,&#x27;x&#x27;),v(&#x27;Không&#x27;,&#x27;x&#x27;),v(&#x27;Có&#x27;,&#x27;y&#x27;)],d:&#x27;Từ TEG v1.10, chỉ Enterprise dùng Tetrate Hardened Envoy. Community vẫn dùng Envoy upstream.&#x27;},
  {n:&#x27;Bản vá riêng từ Tetrate&#x27;,b:&#x27;ent&#x27;,q:1,r:[v(&#x27;Chưa xác nhận&#x27;,&#x27;m&#x27;),v(&#x27;Không cam kết&#x27;,&#x27;x&#x27;),v(&#x27;Có&#x27;,&#x27;y&#x27;)],d:&#x27;Với OSS + Support, chưa rõ có nhận bản vá riêng hay không. Cần Tetrate xác nhận.&#x27;},
@@ -2399,11 +2409,13 @@ document.addEventListener(&#x27;click&#x27;,e=&gt;{
 &lt;/html&gt;
 "></iframe>
 <script>
-const tabs=[...document.querySelectorAll('.tabs button')],frames=[...document.querySelectorAll('iframe')];
+const tabs=[...document.querySelectorAll('.tabs button')],frames=[...document.querySelectorAll('iframe')],langs=[...document.querySelectorAll('.lang a')];
 function show(k,push){
   if(!tabs.some(t=>t.dataset.tab===k))k=tabs[0].dataset.tab;
   tabs.forEach(t=>t.setAttribute('aria-selected',t.dataset.tab===k));
   frames.forEach(f=>f.classList.toggle('on',f.dataset.tab===k));
+  langs.forEach(a=>a.href=a.getAttribute('href').split('#')[0]+'#'+k);
+  const cur=tabs.find(t=>t.dataset.tab===k);cur&&cur.scrollIntoView({block:'nearest',inline:'nearest'});
   if(push)history.replaceState(null,'','#'+k);
 }
 tabs.forEach((t,i)=>{

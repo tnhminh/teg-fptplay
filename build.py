@@ -1,4 +1,4 @@
-"""Gộp các trang trong src/ thành một index.html có tab.
+"""Gộp các trang trong src/ thành index.html (tiếng Việt) và src/en/ thành en.html (tiếng Anh), mỗi bản có tab và nút chuyển ngôn ngữ.
 
 Mỗi trang nguồn được nhúng nguyên vẹn vào một <iframe srcdoc>, nên CSS và JS
 của hai trang không đụng nhau. Chạy:  python build.py
@@ -7,12 +7,18 @@ import html
 from pathlib import Path
 
 ROOT = Path(__file__).parent
+# (khóa, nhãn tiếng Việt, nhãn tiếng Anh); nguồn: src/<khóa>.html và src/en/<khóa>.html
 TABS = [
-    ("danh-gia", "Đánh giá đầu tư", "src/danh-gia.html"),
-    ("khac-biet", "Khác biệt ba phiên bản", "src/khac-biet.html"),
-    ("dam-phan", "Hỗ trợ & đàm phán", "src/dam-phan.html"),
-    ("tinh-huong", "Tình huống sự cố", "src/tinh-huong.html"),
-    ("so-sanh", "So sánh & SLA", "src/so-sanh.html"),
+    ("danh-gia", "Đánh giá đầu tư", "Investment review"),
+    ("khac-biet", "Khác biệt ba phiên bản", "Edition differences"),
+    ("dam-phan", "Hỗ trợ & đàm phán", "Support & negotiation"),
+    ("tinh-huong", "Tình huống sự cố", "Incident scenarios"),
+    ("so-sanh", "So sánh & SLA", "Comparison & SLA"),
+]
+# (mã, tệp đầu ra, thư mục nguồn, chỉ số nhãn, nhãn tablist, tiêu đề)
+LANGS = [
+    ("vi", "index.html", "src", 1, "Nội dung", "FPT Play × Tetrate Enterprise Gateway"),
+    ("en", "en.html", "src/en", 2, "Contents", "FPT Play × Tetrate Enterprise Gateway"),
 ]
 
 # Trong iframe srcdoc, link "#c1" được hiểu theo URL trang ngoài, nên bấm vào sẽ
@@ -54,46 +60,65 @@ def page(src):
     return html.escape(text, quote=True)
 
 
-buttons = "".join(
-    f'<button role="tab" id="t-{k}" data-tab="{k}" aria-controls="p-{k}" aria-selected="false">{html.escape(label)}</button>'
-    for k, label, _ in TABS
-)
-frames = "\n".join(
-    f'<iframe role="tabpanel" id="p-{k}" data-tab="{k}" aria-labelledby="t-{k}" title="{html.escape(label)}" '
-    f'srcdoc="{page(src)}"></iframe>'
-    for k, label, src in TABS
-)
-
-PAGE = f"""<!DOCTYPE html>
-<html lang="vi">
+def build(code, out, src_dir, li, tablist_label, title):
+    tabs = [(t[0], t[li]) for t in TABS]
+    buttons = "".join(
+        f'<button role="tab" id="t-{k}" data-tab="{k}" aria-controls="p-{k}" aria-selected="false">{html.escape(label)}</button>'
+        for k, label in tabs
+    )
+    frames = "\n".join(
+        f'<iframe role="tabpanel" id="p-{k}" data-tab="{k}" aria-labelledby="t-{k}" title="{html.escape(label)}" '
+        f'srcdoc="{page(f"{src_dir}/{k}.html")}"></iframe>'
+        for k, label in tabs
+    )
+    langs = "".join(
+        f'<a href="{o}" data-lang="{c}" hreflang="{c}" lang="{c}"'
+        + (' aria-current="true"' if c == code else "")
+        + f'>{c.upper()}</a>'
+        for c, o, *_ in LANGS
+    )
+    doc = f"""<!DOCTYPE html>
+<html lang="{code}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>FPT Play × Tetrate Enterprise Gateway</title>
+<title>{html.escape(title)}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{{--bar:48px;--top:env(safe-area-inset-top,0px);color-scheme:light}}
 html,body{{margin:0;height:100%;overflow:hidden;background:#F5F6F8}}
-.tabs{{position:fixed;inset:0 0 auto;height:calc(var(--bar) + var(--top));padding:var(--top) 16px 0;display:flex;align-items:stretch;justify-content:center;gap:4px;background:#0F1B2D;z-index:2;overflow-x:auto}}
-.tabs button{{font:600 14px/1 "Be Vietnam Pro",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#A9B4C8;background:none;border:0;border-bottom:3px solid transparent;border-top:3px solid transparent;padding:0 18px;cursor:pointer;white-space:nowrap;transition:color .2s,border-color .2s}}
+.bar{{position:fixed;inset:0 0 auto;height:calc(var(--bar) + var(--top));padding-top:var(--top);display:flex;align-items:stretch;background:#0F1B2D;z-index:2}}
+.tabs-scroll{{flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;display:flex}}
+.tabs-scroll::-webkit-scrollbar{{display:none}}
+.tabs{{display:flex;align-items:stretch;gap:4px;margin:0 auto;padding:0 12px}}
+.tabs button{{font:600 14px/1 "Be Vietnam Pro",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#A9B4C8;background:none;border:0;border-bottom:3px solid transparent;border-top:3px solid transparent;padding:0 16px;cursor:pointer;white-space:nowrap;transition:color .2s,border-color .2s}}
 .tabs button:hover{{color:#fff}}
 .tabs button[aria-selected=true]{{color:#fff;border-bottom-color:#E4501B}}
-.tabs button:focus-visible{{outline:2px solid #fff;outline-offset:-4px;border-radius:6px}}
+.tabs button:focus-visible,.lang a:focus-visible{{outline:2px solid #fff;outline-offset:-4px;border-radius:6px}}
+.lang{{flex:none;display:flex;align-items:center;gap:2px;padding:0 12px 0 10px;border-left:1px solid rgba(255,255,255,.12)}}
+.lang a{{font:700 12.5px/1 "Be Vietnam Pro",ui-sans-serif,system-ui,sans-serif;color:#A9B4C8;text-decoration:none;padding:7px 9px;border-radius:7px;letter-spacing:.04em}}
+.lang a:hover{{color:#fff}}
+.lang a[aria-current]{{background:#fff;color:#0F1B2D}}
 iframe{{position:fixed;left:0;top:calc(var(--bar) + var(--top));width:100%;height:calc(100% - var(--bar) - var(--top));border:0;visibility:hidden}}
 iframe.on{{visibility:visible}}
 </style>
 </head>
 <body>
-<div class="tabs" role="tablist" aria-label="Nội dung">{buttons}</div>
+<div class="bar">
+  <div class="tabs-scroll"><div class="tabs" role="tablist" aria-label="{html.escape(tablist_label)}">{buttons}</div></div>
+  <nav class="lang" aria-label="Language / Ngôn ngữ">{langs}</nav>
+</div>
 {frames}
 <script>
-const tabs=[...document.querySelectorAll('.tabs button')],frames=[...document.querySelectorAll('iframe')];
+const tabs=[...document.querySelectorAll('.tabs button')],frames=[...document.querySelectorAll('iframe')],langs=[...document.querySelectorAll('.lang a')];
 function show(k,push){{
   if(!tabs.some(t=>t.dataset.tab===k))k=tabs[0].dataset.tab;
   tabs.forEach(t=>t.setAttribute('aria-selected',t.dataset.tab===k));
   frames.forEach(f=>f.classList.toggle('on',f.dataset.tab===k));
+  langs.forEach(a=>a.href=a.getAttribute('href').split('#')[0]+'#'+k);
+  const cur=tabs.find(t=>t.dataset.tab===k);cur&&cur.scrollIntoView({{block:'nearest',inline:'nearest'}});
   if(push)history.replaceState(null,'','#'+k);
 }}
 tabs.forEach((t,i)=>{{
@@ -109,12 +134,19 @@ show(location.hash.slice(1));
 </body>
 </html>
 """
+    (ROOT / out).write_text(doc, encoding="utf-8", newline="\n")
+    print("built", out, (ROOT / out).stat().st_size, "bytes")
 
-(ROOT / "index.html").write_text(PAGE, encoding="utf-8", newline="\n")
+
+for spec in LANGS:
+    if spec[0] != "vi" and not all((ROOT / spec[2] / f"{t[0]}.html").exists() for t in TABS):
+        print("skip", spec[1], "(missing translations in", spec[2] + ")")
+        continue
+    build(*spec)
+
 (ROOT / "khac-biet.html").write_text(
     '<!DOCTYPE html><meta charset="utf-8"><title>Đã chuyển</title>'
     '<meta http-equiv="refresh" content="0;url=./#khac-biet">'
     '<a href="./#khac-biet">Trang này đã gộp vào trang chính</a>\n',
     encoding="utf-8", newline="\n",
 )
-print("built index.html", (ROOT / "index.html").stat().st_size, "bytes")
