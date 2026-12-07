@@ -1,6 +1,6 @@
 # FPT Play × Tetrate Enterprise Gateway
 
-Một trang web tĩnh trình bày đánh giá đầu tư API Gateway cho FPT Play: Envoy Gateway OSS, TEG Community và TEG Enterprise (Tetrate v1.10.x). Trang có bốn tab:
+Một trang web tĩnh trình bày đánh giá đầu tư API Gateway cho FPT Play: Envoy Gateway OSS, TEG Community và TEG Enterprise (Tetrate v1.10.x). Trang có năm tab:
 
 | Tab | Nguồn | Nội dung |
 |---|---|---|
@@ -8,6 +8,7 @@ Một trang web tĩnh trình bày đánh giá đầu tư API Gateway cho FPT Pla
 | Khác biệt ba phiên bản (`#khac-biet`) | `src/khac-biet.html` | Khác biệt thật giữa ba phiên bản: OSS không có, hay OSS làm được nhưng phải tự xây |
 | Hỗ trợ & đàm phán (`#dam-phan`) | `src/dam-phan.html` | Quyền lợi chỉ có ở Enterprise, cải tiến Redis/Rate Limit, quy trình xử lý sự cố, hạng mục cần đàm phán với Tetrate, ba phương án báo giá |
 | Tình huống sự cố (`#tinh-huong`) | `src/tinh-huong.html` | 85 tình huống đối chiếu tài liệu Tetrate: bản sửa đã có, nghĩa vụ vendor support, phần chưa xác nhận, SLA, vòng đời |
+| So sánh & SLA (`#so-sanh`) | `src/so-sanh.html` | Bảng 4 lựa chọn có nguồn từng dòng, bảng thời gian phản hồi của Tetrate, đối chiếu hai hình infographic |
 
 ## Sửa nội dung
 
