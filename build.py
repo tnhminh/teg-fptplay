@@ -27,10 +27,30 @@ document.addEventListener('click',e=>{
 </body>"""
 
 
+SRC_CSS = """<style>
+.src{margin:40px 0 0;padding:18px 20px;border-radius:16px;background:#fff;box-shadow:0 1px 2px rgba(15,27,45,.05),0 14px 36px -18px rgba(15,27,45,.22);font-size:13.5px;line-height:1.55;color:#47536B;font-family:"Be Vietnam Pro",ui-sans-serif,system-ui,sans-serif}
+.src-h{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#7A859A;margin-bottom:10px;font-weight:700}
+.src ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.src li{display:grid;grid-template-columns:152px minmax(0,1fr);gap:12px;align-items:start}
+.src li i,.src-legend i{font-style:normal;font-weight:700;font-size:12px;padding:3px 10px;border-radius:999px;justify-self:start;white-space:nowrap}
+.src li.doc i,.src-legend i.doc{background:#E3F3EE;color:#0D7A63}
+.src li.judge i,.src-legend i.judge{background:#E6ECFA;color:#2A57C2}
+.src li.assume i,.src-legend i.assume{background:#FBF1DF;color:#A8650A}
+.src li.gap i,.src-legend i.gap{background:#FBE9E9;color:#C23A3A}
+.src a{color:#2A57C2;text-decoration:underline;text-underline-offset:2px;word-break:break-word}
+.src .lk{display:block;margin-top:2px}
+.src-legend{margin:48px 0 0;padding:16px 20px;border-radius:16px;border:1px dashed #D2D8E2;font-size:13.5px;color:#47536B;line-height:1.9;font-family:"Be Vietnam Pro",ui-sans-serif,system-ui,sans-serif}
+.src-legend i{padding:2px 9px}
+td a,.mx a{color:#2A57C2;text-decoration:underline;text-underline-offset:2px}
+@media (max-width:620px){.src li{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>"""
+
 def page(src):
     text = (ROOT / src).read_text(encoding="utf-8")
-    assert text.count("</body>") == 1, src
-    return html.escape(text.replace("</body>", ANCHOR_FIX), quote=True)
+    assert text.count("</body>") == 1 and text.count("</head>") == 1, src
+    text = text.replace("</head>", SRC_CSS, 1).replace("</body>", ANCHOR_FIX)
+    return html.escape(text, quote=True)
 
 
 buttons = "".join(

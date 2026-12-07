@@ -435,7 +435,7 @@ input[type=range].r::-moz-range-thumb{width:16px;height:16px;border-radius:50%;b
 
     <div class="brief">
       <div><h3>Gấp đôi vòng đời</h3><p>Mỗi minor version được vá khoảng 12 tháng thay vì 6, nên ít lần phải nâng cấp Production hơn.</p></div>
-      <div><h3>Bản build bảo mật riêng</h3><p>Từ v1.10.0, Enterprise chạy Hardened Envoy. Community vẫn dùng bản build upstream.</p></div>
+      <div><h3>Bản build bảo mật riêng</h3><p>Enterprise chạy Envoy build riêng của Tetrate (TIS Envoy từ 1.9.4; thông báo 1.10 gọi là Hardened Envoy). Community vẫn dùng bản build upstream.</p></div>
       <div><h3>Hỗ trợ chỉ mạnh khi mua đúng gói</h3><p>Phản hồi 1 giờ và 24/7 cho Sev 1 thuộc Premium, không phải Standard.</p></div>
     </div>
   </section>
@@ -480,7 +480,7 @@ input[type=range].r::-moz-range-thumb{width:16px;height:16px;border-radius:50%;b
       </div>
     </div>
     <p class="pull">Enterprise không bán cho FPT Play một API Gateway khác. Nó bán năng lực bảo trì, bảo mật và hỗ trợ vận hành.</p>
-  </section>
+  <aside class="src" aria-label="Nguồn dữ liệu"><b class="src-h">Nguồn dữ liệu</b><ul><li class="doc"><i>Tài liệu chính thức</i><span>Ba phiên bản dùng chung mã nguồn, Helm chart, API và CRD; khác nhau ở registry, phone-home và (với FIPS) thư viện mã hóa. Community không có hỗ trợ của Tetrate. <span class="lk"><a href="https://docs.tetrate.io/envoy-gateway/installation/editions" target="_blank" rel="noopener">TEG Editions</a></span></span></li><li class="judge"><i>Đánh giá, diễn giải</i><span>Trục "tự chủ đến chia sẻ rủi ro" và các nhãn "Thứ nhận được" là cách diễn giải của người lập tài liệu.</span></li></ul></aside></section>
 
   <!-- 2 -->
   <section class="chap" id="c2">
@@ -614,7 +614,7 @@ input[type=range].r::-moz-range-thumb{width:16px;height:16px;border-radius:50%;b
         <div class="verdict"><span>Giá trị riêng của Enterprise</span><b style="color:var(--neg)">Thấp</b></div>
       </div>
     </div>
-  </section>
+  <aside class="src" aria-label="Nguồn dữ liệu"><b class="src-h">Nguồn dữ liệu</b><ul><li class="doc"><i>Tài liệu chính thức</i><span>OSS: mỗi minor version được hỗ trợ 6 tháng; v1.10 hết hạn 05/05/2027. <span class="lk"><a href="https://gateway.envoyproxy.io/news/releases/" target="_blank" rel="noopener">Envoy Gateway Releases</a> · <a href="https://gateway.envoyproxy.io/news/releases/matrix/" target="_blank" rel="noopener">Envoy Gateway Release Matrix</a></span></span></li><li class="doc"><i>Tài liệu chính thức</i><span>TEG 1.10.x: End of Support 01/11/2027 (phát hành 10/11/2026). "Khoảng 12 tháng" là số suy ra từ hai ngày này, trang nguồn không nêu bằng chữ. <span class="lk"><a href="https://docs.tetrate.io/envoy-gateway/support" target="_blank" rel="noopener">TEG Support and lifecycle</a></span></span></li><li class="doc"><i>Tài liệu chính thức</i><span>Enterprise dùng Envoy build riêng của Tetrate: TIS Envoy từ 1.9.4, và thông báo 1.10 gọi là "Tetrate hardened Envoy". Community dùng Envoy upstream. <span class="lk"><a href="https://docs.tetrate.io/envoy-gateway/v1.9.x/release-notes/v1.9.4" target="_blank" rel="noopener">Release Notes v1.9.4</a> · <a href="https://docs.tetrate.io/envoy-gateway/release-announcement" target="_blank" rel="noopener">Release Announcement 1.10</a> · <a href="https://docs.tetrate.io/envoy-gateway/installation/editions" target="_blank" rel="noopener">TEG Editions</a></span></span></li><li class="doc"><i>Tài liệu chính thức</i><span>Phone-home: Community luôn bật, không tắt được lúc chạy; Enterprise và Enterprise FIPS tắt mặc định. WAF có trong cả ba phiên bản (ExtendedSecurityPolicy). <span class="lk"><a href="https://docs.tetrate.io/envoy-gateway/installation/editions" target="_blank" rel="noopener">TEG Editions</a> · <a href="https://docs.tetrate.io/envoy-gateway/howto/coraza" target="_blank" rel="noopener">Use WAF Features</a></span></span></li><li class="doc"><i>Tài liệu chính thức</i><span>SLA phản hồi Premium Sev 1 là 1 giờ, 24/7 cho Sev 1–2; Standard là 1 ngày làm việc. Trang điều khoản gọi đây là thời gian ước tính, không ghi ngày hiệu lực và có chỗ không nhất quán giữa mục 2 và mục 5. <span class="lk"><a href="https://tetrate.io/legal/maintenance-and-support-terms" target="_blank" rel="noopener">Maintenance and Support Terms</a></span></span></li><li class="assume"><i>Giả định minh họa</i><span>Các mô phỏng (trận đấu phút 67, CPU 41%, HTTP 503 0,1%, P99 120 ms, thanh thời gian) chỉ minh họa kịch bản, không phải dữ liệu Production.</span></li><li class="judge"><i>Đánh giá, diễn giải</i><span>Mức giá trị (Rất cao, Cao, Thấp…) là đánh giá định tính cho FPT Play. Việc Enterprise vá CVE nhanh hơn upstream chưa có bằng chứng công khai.</span></li></ul></aside></section>
 
   <!-- 3 -->
   <section class="chap" id="c3">
@@ -623,7 +623,7 @@ input[type=range].r::-moz-range-thumb{width:16px;height:16px;border-radius:50%;b
     <div class="plot" id="plot">
       <div class="plot-h"><div></div><div class="scale"><span>Rất thấp</span><span>Thấp</span><span>Cao</span><span>Rất cao</span></div></div>
     </div>
-  </section>
+  <aside class="src" aria-label="Nguồn dữ liệu"><b class="src-h">Nguồn dữ liệu</b><ul><li class="judge"><i>Đánh giá, diễn giải</i><span>Thang đánh giá định tính theo nhu cầu của dự án, không phải benchmark sản phẩm.</span></li></ul></aside></section>
 
   <!-- 4 -->
   <section class="chap" id="c4">
@@ -639,7 +639,7 @@ input[type=range].r::-moz-range-thumb{width:16px;height:16px;border-radius:50%;b
       <div><p>Mua Enterprise không thay thế được năng lực xây dựng kiến trúc và vận hành của đội ngũ nội bộ.</p>
       <p class="fine">Tài liệu hỗ trợ của Tetrate nêu rõ không cung cấp Production Support cho Redis và khuyến nghị khách hàng tự triển khai Redis phù hợp môi trường Production.</p></div>
     </div>
-  </section>
+  <aside class="src" aria-label="Nguồn dữ liệu"><b class="src-h">Nguồn dữ liệu</b><ul><li class="doc"><i>Tài liệu chính thức</i><span>Tetrate không cung cấp Production Support cho Redis; Redis đi kèm Helm chart chỉ phù hợp demo (một instance, không HA, không backup). <span class="lk"><a href="https://docs.tetrate.io/envoy-gateway/support" target="_blank" rel="noopener">TEG Support and lifecycle</a></span></span></li><li class="judge"><i>Đánh giá, diễn giải</i><span>Mười hai bài toán và các nhãn "Không / Chưa có bằng chứng / Còn tùy" là đánh giá của người lập tài liệu.</span></li></ul></aside></section>
 
   <!-- 5 -->
   <section class="chap" id="c5">
@@ -657,7 +657,7 @@ input[type=range].r::-moz-range-thumb{width:16px;height:16px;border-radius:50%;b
         <p class="fine" style="margin-top:12px">Giả định minh họa, không phải báo giá Tetrate hay số liệu thực tế của FPT Play. Chỉ nên tính lợi ích quy trực tiếp cho Enterprise và tránh tính trùng chi phí tiết kiệm.</p>
       </div>
     </div>
-  </section>
+  <aside class="src" aria-label="Nguồn dữ liệu"><b class="src-h">Nguồn dữ liệu</b><ul><li class="assume"><i>Giả định minh họa</i><span>Toàn bộ số liệu TCO/ROI (triệu VNĐ, số giờ, 200 tr, 20,0%) là giả định minh họa, không phải báo giá Tetrate hay số liệu thực tế của FPT Play. Không có nguồn bên ngoài.</span></li></ul></aside></section>
 
   <!-- 6 -->
   <section class="chap" id="c6">
@@ -681,7 +681,7 @@ input[type=range].r::-moz-range-thumb{width:16px;height:16px;border-radius:50%;b
         </tbody>
       </table>
     </div>
-  </section>
+  <aside class="src" aria-label="Nguồn dữ liệu"><b class="src-h">Nguồn dữ liệu</b><ul><li class="doc"><i>Tài liệu chính thức</i><span>Các dòng về WAF, phone-home, hỗ trợ và bản build riêng: đối chiếu với trang editions và trang support. <span class="lk"><a href="https://docs.tetrate.io/envoy-gateway/installation/editions" target="_blank" rel="noopener">TEG Editions</a> · <a href="https://docs.tetrate.io/envoy-gateway/support" target="_blank" rel="noopener">TEG Support and lifecycle</a></span></span></li><li class="judge"><i>Đánh giá, diễn giải</i><span>Các mức Rất tốt/Cao/Thấp và "Mức phụ thuộc nhà cung cấp" là đánh giá định tính.</span></li></ul></aside></section>
 
   <!-- 7 -->
   <section class="chap" id="c7">
@@ -717,11 +717,12 @@ input[type=range].r::-moz-range-thumb{width:16px;height:16px;border-radius:50%;b
         <li><button aria-pressed="false"><span class="bx"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6.5l2.5 2.5L10 3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Chi phí subscription</b><small>Chênh lệch giá giữa hai phương án là bao nhiêu?</small></span></button></li>
       </ul>
     </div>
-  </section>
+  <aside class="src" aria-label="Nguồn dữ liệu"><b class="src-h">Nguồn dữ liệu</b><ul><li class="judge"><i>Đánh giá, diễn giải</i><span>Vị trí trên biểu đồ, thứ tự ưu tiên và danh sách câu hỏi cho Tetrate là đánh giá của người lập tài liệu.</span></li><li class="gap"><i>Chưa đối chiếu được</i><span>Phương án 03 (OSS + Support) và báo giá: chưa có thông tin từ Tetrate. Nội dung email của Huabing không có bản đính kèm để đối chiếu.</span></li></ul></aside></section>
   </main>
 </div>
 </div>
 
+<div class="shell"><aside class="src-legend"><b>Cách đọc nguồn.</b> Mỗi chương có khối "Nguồn dữ liệu" ghi rõ từng loại thông tin: <i class="doc">Tài liệu chính thức</i> đã đối chiếu với trang gốc ngày 07/12/2026; <i class="judge">Đánh giá, diễn giải</i> là nhận định của người lập tài liệu, không phải cam kết của Tetrate; <i class="assume">Giả định minh họa</i> không phải dữ liệu thật; <i class="gap">Chưa đối chiếu được</i> là phần chưa tìm thấy nguồn công khai tương ứng.</aside></div>
 <section class="closing">
   <div class="shell">
     <p class="a">Không nên mua Enterprise vì cần một API Gateway mạnh hơn.</p>

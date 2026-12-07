@@ -388,7 +388,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
       <p class="fine">Khác biệt chủ yếu nằm ở cách đóng gói phần mềm, bảo mật và bảo trì hệ thống.</p>
     </div>
   </div>
-</section>
+<aside class="src" aria-label="Nguồn dữ liệu"><b class="src-h">Nguồn dữ liệu</b><ul><li class="doc"><i>Tài liệu chính thức</i><span>Các phiên bản TEG "được build từ cùng mã nguồn, dùng cùng Helm chart, cùng API và CRD, cấu hình như nhau". <span class="lk"><a href="https://docs.tetrate.io/envoy-gateway/installation/editions" target="_blank" rel="noopener">TEG Editions</a></span></span></li></ul></aside></section>
 
 <!-- 2 -->
 <section class="chap" id="c2">
@@ -401,7 +401,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
     <div class="bucket" style="--c:var(--neg)"><header><span class="n" data-b="worse">0</span><h3>Community kém hơn OSS</h3><p>Ràng buộc chỉ có ở bản miễn phí</p></header><div class="pile" data-b="worse"></div></div>
   </div>
   <div class="card capdet" id="capdet" aria-live="polite"></div>
-</section>
+<aside class="src" aria-label="Nguồn dữ liệu"><b class="src-h">Nguồn dữ liệu</b><ul><li class="doc"><i>Tài liệu chính thức</i><span>Các dòng về WAF, phone-home, hỗ trợ: xem trang editions và support. <span class="lk"><a href="https://docs.tetrate.io/envoy-gateway/installation/editions" target="_blank" rel="noopener">TEG Editions</a> · <a href="https://docs.tetrate.io/envoy-gateway/support" target="_blank" rel="noopener">TEG Support and lifecycle</a></span></span></li><li class="judge"><i>Đánh giá, diễn giải</i><span>Việc xếp từng năng lực vào nhóm "OSS không có / OSS làm được nhưng phải tự xây" là đánh giá của người lập tài liệu.</span></li></ul></aside></section>
 
 <!-- 3 -->
 <section class="chap" id="c3">
@@ -421,12 +421,12 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
         <div class="mb"><span>OSS <b id="eO">5/5 việc</b></span><div class="t"><i id="bO" style="background:var(--oss)"></i></div></div>
         <div class="mb"><span>Community <b id="eC">2/5 việc</b></span><div class="t"><i id="bC" style="background:var(--com)"></i></div></div>
       </div>
-      <p class="key">Chính tài liệu Envoy Gateway OSS v1.10 đã hướng dẫn tích hợp Coraza WAF. Community chủ yếu tiết kiệm effort tích hợp và bảo trì module, không mang lại năng lực bảo mật mà OSS hoàn toàn không làm được.</p>
+      <p class="key">Khi kiểm tra ngày 07/12/2026, mục tài liệu Envoy Gateway OSS v1.10 không có trang hướng dẫn Coraza WAF riêng (chưa xác nhận Coraza qua các cơ chế mở rộng như Wasm hay dynamic modules). Community chủ yếu tiết kiệm effort tích hợp và bảo trì module, không mang lại năng lực bảo mật mà OSS hoàn toàn không làm được.</p>
       <p class="note">Tuning WAF rule vẫn do FPT Play tự làm ở cả hai phiên bản.</p>
     </div>
   </div>
   <div class="verdict"><span>Giá trị với FPT Play</span><b>Thấp đến trung bình</b><em>vì FPT Play đã có hạ tầng WAF do CSOC quản lý</em></div>
-</section>
+<aside class="src" aria-label="Nguồn dữ liệu"><b class="src-h">Nguồn dữ liệu</b><ul><li class="doc"><i>Tài liệu chính thức</i><span>WAF (ExtendedSecurityPolicy) được đóng gói sẵn trong data-plane image của cả Community, Enterprise và Enterprise FIPS. Từ TEG 1.8.2 image mặc định đã có module Coraza. <span class="lk"><a href="https://docs.tetrate.io/envoy-gateway/installation/editions" target="_blank" rel="noopener">TEG Editions</a> · <a href="https://docs.tetrate.io/envoy-gateway/howto/coraza" target="_blank" rel="noopener">Use WAF Features</a></span></span></li><li class="gap"><i>Chưa đối chiếu được</i><span>Khả năng OSS tự tích hợp Coraza: chưa tìm thấy hướng dẫn chính thức trong tài liệu Envoy Gateway OSS v1.10. Các con số "5/5 việc", "2/5 việc" là cách chia việc theo đánh giá của người lập tài liệu.</span></li></ul></aside></section>
 
 <!-- 4 -->
 <section class="chap" id="c4">
@@ -449,7 +449,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
       </div>
       <div class="flow" id="flow"></div>
       <p class="summary" id="cveSum"></p>
-      <p class="note">Từ TEG v1.10, Enterprise dùng Tetrate Hardened Envoy, còn Community vẫn dùng Envoy upstream. Phân vai ở chế độ Enterprise là minh họa: cần Tetrate chứng minh thời gian cung cấp bản vá nhanh hơn trong thực tế.</p>
+      <p class="note">Enterprise dùng Envoy build riêng của Tetrate (TIS Envoy từ 1.9.4; thông báo 1.10 gọi là Tetrate Hardened Envoy), còn Community vẫn dùng Envoy upstream. Phân vai ở chế độ Enterprise là minh họa: cần Tetrate chứng minh thời gian cung cấp bản vá nhanh hơn trong thực tế.</p>
       <div class="verdict"><span>Giá trị</span><b>Rất cao</b><em>nếu có cam kết xử lý CVE phù hợp</em></div>
     </div>
 
@@ -521,7 +521,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
       <div class="verdict"><span>Giá trị</span><b>Rất thấp</b><em>vì OSS đã đáp ứng</em></div>
     </div>
   </div>
-</section>
+<aside class="src" aria-label="Nguồn dữ liệu"><b class="src-h">Nguồn dữ liệu</b><ul><li class="doc"><i>Tài liệu chính thức</i><span>OSS 1.10.x: hỗ trợ 6 tháng, EOL 05/05/2027. TEG 1.10.x: End of Support 01/11/2027 (khoảng 12 tháng là số suy ra). <span class="lk"><a href="https://gateway.envoyproxy.io/news/releases/" target="_blank" rel="noopener">Envoy Gateway Releases</a> · <a href="https://gateway.envoyproxy.io/news/releases/matrix/" target="_blank" rel="noopener">Envoy Gateway Release Matrix</a> · <a href="https://docs.tetrate.io/envoy-gateway/support" target="_blank" rel="noopener">TEG Support and lifecycle</a></span></span></li><li class="doc"><i>Tài liệu chính thức</i><span>Premium Support: 24/7 cho Sev 1–2. Enterprise dùng Envoy build riêng của Tetrate (TIS Envoy từ 1.9.4, gọi là hardened Envoy trong thông báo 1.10). Phone-home: Community không tắt được, Enterprise tắt mặc định. <span class="lk"><a href="https://tetrate.io/legal/maintenance-and-support-terms" target="_blank" rel="noopener">Maintenance and Support Terms</a> · <a href="https://docs.tetrate.io/envoy-gateway/v1.9.x/release-notes/v1.9.4" target="_blank" rel="noopener">Release Notes v1.9.4</a> · <a href="https://docs.tetrate.io/envoy-gateway/release-announcement" target="_blank" rel="noopener">Release Announcement 1.10</a> · <a href="https://docs.tetrate.io/envoy-gateway/installation/editions" target="_blank" rel="noopener">TEG Editions</a></span></span></li><li class="assume"><i>Giả định minh họa</i><span>Các số trong mô phỏng sự cố (0 RPS, 0%, 0 s…) và phân vai khi có CVE là minh họa, không phải dữ liệu Production.</span></li><li class="gap"><i>Chưa đối chiếu được</i><span>Việc mua Support cho OSS có nhận vòng đời mở rộng hoặc CVE hotfix tương đương Enterprise hay không: chưa có thông tin công khai. Theo email của Huabing có thể mua Support cho OSS; email không có bản đính kèm để đối chiếu.</span></li></ul></aside></section>
 
 <!-- 5 -->
 <section class="chap" id="c5">
@@ -531,7 +531,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
     <div class="mx-h"><div class="sw"><button class="switch" role="switch" aria-checked="false" id="diffSw" aria-labelledby="diffL"></button><span id="diffL">Chỉ hiện dòng khác biệt</span></div><span class="fine" id="diffN">12 năng lực</span></div>
     <div class="mxw"><table class="mx" id="mx"><thead><tr><th></th><th>OSS</th><th>Community</th><th>Enterprise</th></tr></thead><tbody></tbody></table></div>
   </div>
-</section>
+<aside class="src" aria-label="Nguồn dữ liệu"><b class="src-h">Nguồn dữ liệu</b><ul><li class="doc"><i>Tài liệu chính thức</i><span>Các dòng về WAF, phone-home, bản build, vòng đời, hỗ trợ: xem trang editions, support và điều khoản hỗ trợ. <span class="lk"><a href="https://docs.tetrate.io/envoy-gateway/installation/editions" target="_blank" rel="noopener">TEG Editions</a> · <a href="https://docs.tetrate.io/envoy-gateway/support" target="_blank" rel="noopener">TEG Support and lifecycle</a> · <a href="https://tetrate.io/legal/maintenance-and-support-terms" target="_blank" rel="noopener">Maintenance and Support Terms</a></span></span></li><li class="judge"><i>Đánh giá, diễn giải</i><span>Các ô "Cần Tetrate xác nhận" là phần chưa có nguồn công khai.</span></li></ul></aside></section>
 
 <!-- 6 -->
 <section class="chap" id="c6">
@@ -545,7 +545,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
     <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="2" width="24" height="24" rx="7" fill="#FDECE4"/><path d="M14 8v8M14 19.5v.5" stroke="#E4501B" stroke-width="2.4" stroke-linecap="round"/></svg>
     <div><p>Phần có thể độc quyền của Enterprise chỉ còn hai hạng mục, và cả hai đều phụ thuộc câu trả lời: mua support cho OSS có nhận được tương đương không?</p></div>
   </div>
-</section>
+<aside class="src" aria-label="Nguồn dữ liệu"><b class="src-h">Nguồn dữ liệu</b><ul><li class="judge"><i>Đánh giá, diễn giải</i><span>Mức giá trị (Rất thấp…Rất cao) là đánh giá định tính riêng cho dự án FPT Play.</span></li></ul></aside></section>
 
 <!-- 7 -->
 <section class="chap" id="c7">
@@ -561,9 +561,10 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
     <div class="card q"><span class="qn">2</span><h4>Nếu mua Support cho OSS, FPT Play có được CVE hotfix và vòng đời mở rộng tương đương Enterprise không?</h4><p class="why"><b>Vì sao hỏi</b>Đây là hai giá trị duy nhất có thể còn độc quyền của Enterprise.</p></div>
     <div class="card q"><span class="qn">3</span><h4>Enterprise có tính năng kỹ thuật độc quyền nào khác mà OSS không đáp ứng được?</h4><p class="why"><b>Vì sao hỏi</b>Bảng năng lực hiện chưa cho thấy khác biệt nào về xử lý API.</p></div>
   </div>
-</section>
+<aside class="src" aria-label="Nguồn dữ liệu"><b class="src-h">Nguồn dữ liệu</b><ul><li class="judge"><i>Đánh giá, diễn giải</i><span>Thứ tự ưu tiên phương án và ba câu hỏi gửi Tetrate là đề xuất của người lập tài liệu, không phải dữ liệu từ nguồn.</span></li></ul></aside></section>
 </div>
 
+<div class="shell"><aside class="src-legend"><b>Cách đọc nguồn.</b> Mỗi chương có khối "Nguồn dữ liệu" ghi rõ từng loại thông tin: <i class="doc">Tài liệu chính thức</i> đã đối chiếu với trang gốc ngày 07/12/2026; <i class="judge">Đánh giá, diễn giải</i> là nhận định của người lập tài liệu, không phải cam kết của Tetrate; <i class="assume">Giả định minh họa</i> không phải dữ liệu thật; <i class="gap">Chưa đối chiếu được</i> là phần chưa tìm thấy nguồn công khai tương ứng.</aside></div>
 <section class="closing">
   <div class="shell">
     <p class="a">Câu hỏi không phải “OSS thiếu tính năng gì”.</p>
