@@ -10,6 +10,7 @@ ROOT = Path(__file__).parent
 TABS = [
     ("danh-gia", "Đánh giá đầu tư", "src/danh-gia.html"),
     ("khac-biet", "Khác biệt ba phiên bản", "src/khac-biet.html"),
+    ("dam-phan", "Hỗ trợ & đàm phán", "src/dam-phan.html"),
 ]
 
 # Trong iframe srcdoc, link "#c1" được hiểu theo URL trang ngoài, nên bấm vào sẽ
@@ -32,11 +33,11 @@ def page(src):
 
 
 buttons = "".join(
-    f'<button role="tab" id="t-{k}" data-tab="{k}" aria-controls="p-{k}" aria-selected="false">{label}</button>'
+    f'<button role="tab" id="t-{k}" data-tab="{k}" aria-controls="p-{k}" aria-selected="false">{html.escape(label)}</button>'
     for k, label, _ in TABS
 )
 frames = "\n".join(
-    f'<iframe role="tabpanel" id="p-{k}" data-tab="{k}" aria-labelledby="t-{k}" title="{label}" '
+    f'<iframe role="tabpanel" id="p-{k}" data-tab="{k}" aria-labelledby="t-{k}" title="{html.escape(label)}" '
     f'srcdoc="{page(src)}"></iframe>'
     for k, label, src in TABS
 )
